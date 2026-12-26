@@ -75,13 +75,9 @@ export const experiences: Experience[] = [
     href: "/workspace",
     description:
       "Step up to the bench and look around the tools, machines and half-finished ideas.",
-    status: "in-development",
+    status: "live",
     headline: "Pull up a chair at the workbench.",
-    planned: [
-      "An interactive desk to explore",
-      "Tools and machines you can inspect",
-      "Notes on work in progress",
-    ],
+    planned: [],
   },
 ];
 

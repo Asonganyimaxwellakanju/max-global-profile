@@ -1,8 +1,8 @@
-import { ExperiencePreview } from "@/components/sections/experience-preview";
+import { Workspace } from "@/features/workspace";
 import { experienceMetadata } from "@/lib/metadata";
 
 export const metadata = experienceMetadata("workspace");
 
 export default function WorkspacePage() {
-  return <ExperiencePreview id="workspace" />;
+  return <Workspace />;
 }

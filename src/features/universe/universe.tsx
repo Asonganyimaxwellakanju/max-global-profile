@@ -3,18 +3,18 @@
 import { useEffect, useRef, useState } from "react";
 import type { PointerEvent, ReactNode } from "react";
 import { ArrowLeft, ArrowUpRight, Minus, Pause, Play, Plus } from "lucide-react";
+import { useVisit } from "@/hooks/use-visit";
 import { cn } from "@/lib/cn";
 import { bodies, getBody, moonsOf, planetBodies, type Body } from "./bodies";
 import { createScene, type Scene } from "./scene";
 
 export function Universe() {
-  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const { selectedId, visit: travel, headingRef } = useVisit<string>();
   const [paused, setPaused] = useState(false);
 
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const labelsRef = useRef(new Map<string, HTMLElement>());
   const sceneRef = useRef<Scene | null>(null);
-  const headingRef = useRef<HTMLHeadingElement>(null);
   const drag = useRef<{ x: number; y: number; distance: number } | null>(null);
 
   useEffect(() => {
@@ -34,22 +34,6 @@ export function Universe() {
   useEffect(() => {
     sceneRef.current?.setPaused(paused);
   }, [paused]);
-
-  const travel = (id: string | null) => {
-    setSelectedId(id);
-    // On stacked layouts the list sits below the scene: bring the scene back
-    if (window.scrollY > 0) window.scrollTo({ top: 0 });
-    requestAnimationFrame(() => headingRef.current?.focus({ preventScroll: true }));
-  };
-
-  useEffect(() => {
-    if (!selectedId) return;
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape" && !document.querySelector("dialog[open]")) setSelectedId(null);
-    };
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [selectedId]);
 
   const onPointerDown = (event: PointerEvent) => {
     drag.current = { x: event.clientX, y: event.clientY, distance: 0 };

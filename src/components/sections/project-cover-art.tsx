@@ -1,20 +1,18 @@
+import type { ComponentProps } from "react";
 import type { ProjectCover } from "@/types";
 
 /** Original artwork that stands in until a project has a real image. */
 export function ProjectCoverArt({
   cover,
-  className,
-}: {
-  cover: ProjectCover;
-  className?: string;
-}) {
+  ...props
+}: ComponentProps<"svg"> & { cover: ProjectCover }) {
   return (
     <svg
       viewBox="0 0 800 600"
       preserveAspectRatio="xMidYMid slice"
       fill="none"
       aria-hidden
-      className={className}
+      {...props}
     >
       {covers[cover]()}
     </svg>

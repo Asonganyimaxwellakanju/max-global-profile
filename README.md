@@ -2,13 +2,15 @@
 
 The digital experience platform of Max Global Tech and Engr. Maxwell Akanju.
 
-The homepage, the terminal (`/terminal`), the universe (`/universe`) and the quiz (`/quiz`) are live. The other three experiences have preview pages until they are built.
+The homepage, terminal, universe, quiz and workspace are live. AI Twin and Journey have preview pages until they are built.
 
 Terminal commands live in `src/features/terminal/commands.ts`. They read from the same data files as the homepage, so content only has to be changed once.
 
 Quiz questions live in `src/data/quiz.ts`. Add as many as you like, each round picks eight at random.
 
 The universe is built from the expertise and project data. `related` links skills to each other, and a project orbits the first skill in its `skills` list.
+
+The workspace desk is drawn in `src/features/workspace/desk.tsx`, and the text about computer parts and fault finding is in `objects.ts` beside it.
 
 ## Setup
 
