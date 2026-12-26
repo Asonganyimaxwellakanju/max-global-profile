@@ -32,6 +32,8 @@ export interface ExpertiseLayer {
   name: string;
   summary: string;
   topics: string[];
+  /** Ids of closely related layers, drawn as links in the universe */
+  related: string[];
 }
 
 export type ProjectCover = "beqora" | "evaluation" | "gtv" | "stockwise";
@@ -39,11 +41,15 @@ export type ProjectCover = "beqora" | "evaluation" | "gtv" | "stockwise";
 export interface Project {
   id: string;
   name: string;
+  /** For tight spaces, when the name is long */
+  shortName?: string;
   /** Shown under the name */
   subtitle?: string;
   /** Use "Completed" only when the project really is */
   status?: "Project Concept" | "Experimental" | "In Development" | "Completed";
   description: string;
+  /** Expertise ids. The project orbits the first one in the universe */
+  skills: [string, ...string[]];
   /** Original artwork shown until `image` is set */
   cover: ProjectCover;
   /** Path inside /public, for example "/projects/beqora.jpg" */

@@ -40,14 +40,10 @@ export const experiences: Experience[] = [
     name: "Universe",
     href: "/universe",
     description:
-      "Skills and projects mapped as a navigable star system, where distance shows how ideas relate.",
-    status: "in-development",
+      "Skills as planets, projects as moons. Travel between them and see how they connect.",
+    status: "live",
     headline: "Every skill has its own orbit.",
-    planned: [
-      "Disciplines and projects as bodies in orbit",
-      "Travel between related ideas",
-      "A list view for keyboards and screen readers",
-    ],
+    planned: [],
   },
   {
     id: "quiz",

@@ -1,8 +1,8 @@
-import { ExperiencePreview } from "@/components/sections/experience-preview";
+import { Universe } from "@/features/universe";
 import { experienceMetadata } from "@/lib/metadata";
 
 export const metadata = experienceMetadata("universe");
 
 export default function UniversePage() {
-  return <ExperiencePreview id="universe" />;
+  return <Universe />;
 }
