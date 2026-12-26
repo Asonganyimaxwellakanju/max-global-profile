@@ -1,0 +1,72 @@
+# Max Global Tech
+
+The digital experience platform of Max Global Tech and Engr. Maxwell Akanju.
+
+The homepage and the terminal (`/terminal`) are live. The other five experiences have preview pages until they are built.
+
+Terminal commands live in `src/features/terminal/commands.ts`. They read from the same data files as the homepage, so content only has to be changed once.
+
+## Setup
+
+Requires Node.js 20.9 or newer.
+
+```bash
+npm install
+npm run dev
+```
+
+Open http://localhost:3000.
+
+## Commands
+
+| Command             | What it does                                |
+| ------------------- | ------------------------------------------- |
+| `npm run dev`       | Starts the development server               |
+| `npm run build`     | Creates the production build                |
+| `npm run start`     | Serves the production build                 |
+| `npm run lint`      | Runs ESLint                                 |
+| `npm run typecheck` | Generates route types, then runs TypeScript |
+
+## Editing content
+
+| To change                       | Edit                             |
+| ------------------------------- | -------------------------------- |
+| Brand name, tagline, navigation | `src/config/site.ts`             |
+| Projects                        | `src/data/projects.ts`           |
+| Expertise                       | `src/data/expertise.ts`          |
+| Experiences and planned features | `src/data/experiences.ts`       |
+| WhatsApp, email, social links   | `src/data/contact.ts`            |
+| Headline, about sentence, SEO text | `src/config/site.ts`       |
+| Rest of the About section       | `src/components/sections/about.tsx` |
+| Colours and shared styles       | `src/app/globals.css`            |
+
+**Contact links.** `src/data/contact.ts` feeds both the contact section and the footer icons.
+
+**Project images.** Put the file in `public/projects/` and set `image: "/projects/name.jpg"`. Until then the project shows its illustrated cover. Set `href` only when there is a real page to visit, and `status` to "Completed" only when the project is.
+
+**Portrait.** Replace `src/assets/maxwell-akanju.jpg`. The gold lines in the hero are traced from the cracks in this particular photo. With a different photo, retrace or remove the `seams` in `src/components/effects/wall-seams.tsx`, and adjust the crop in `about.tsx`.
+
+## Structure
+
+```text
+src/
+  app/                  Routes, metadata, sitemap, error and 404 pages
+  assets/               Images imported by components
+  components/
+    effects/            Particles, traced seams, scroll reveals
+    layout/             Header and footer
+    sections/           Homepage sections and the experience preview page
+    ui/                 Buttons and brand mark
+  config/               Site-wide settings
+  data/                 Editable content
+  features/             One folder per experience
+  hooks/  lib/  types/  Shared code
+```
+
+To build out an experience, put its code in `src/features/<name>/`, replace `<ExperiencePreview>` in `src/app/<name>/page.tsx`, and set its `status` to `"live"` in `src/data/experiences.ts`.
+
+## Deploying to Vercel
+
+Import the repository in Vercel. The default Next.js settings work.
+
+Set `NEXT_PUBLIC_SITE_URL` to the full address of the site (for example `https://example.com`) so that share previews, canonical links and the sitemap use the right domain. If it is not set, Vercel's production domain is used.
