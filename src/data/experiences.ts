@@ -55,13 +55,9 @@ export const experiences: Experience[] = [
     href: "/quiz",
     description:
       "Test what you know about software, AI and hardware, one question at a time.",
-    status: "in-development",
+    status: "live",
     headline: "Think you know your machine?",
-    planned: [
-      "Questions on software, AI and hardware",
-      "An explanation after every answer",
-      "A result you can share",
-    ],
+    planned: [],
   },
   {
     id: "journey",
