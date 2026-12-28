@@ -2,7 +2,7 @@
 
 The digital experience platform of Max Global Tech and Engr. Maxwell Akanju.
 
-The homepage, terminal, universe, quiz and workspace are live. AI Twin and Journey have preview pages until they are built.
+Every experience is live except AI Twin, which has a preview page until it is built.
 
 Terminal commands live in `src/features/terminal/commands.ts`. They read from the same data files as the homepage, so content only has to be changed once.
 
@@ -11,6 +11,8 @@ Quiz questions live in `src/data/quiz.ts`. Add as many as you like, each round p
 The universe is built from the expertise and project data. `related` links skills to each other, and a project orbits the first skill in its `skills` list.
 
 The workspace desk is drawn in `src/features/workspace/desk.tsx`, and the text about computer parts and fault finding is in `objects.ts` beside it.
+
+The journey story lives in `src/data/journey.ts`. To replace a chapter drawing with a photo, put the file in `public/journey/` and set `photo` on that chapter. Update the internship step when it ends.
 
 ## Setup
 

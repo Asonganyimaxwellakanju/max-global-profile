@@ -60,14 +60,10 @@ export const experiences: Experience[] = [
     name: "Journey",
     href: "/journey",
     description:
-      "The path so far, told as a route you travel instead of a list of dates.",
-    status: "in-development",
-    headline: "Where the road has led so far.",
-    planned: [
-      "Milestones written by Maxwell",
-      "A scroll-driven route from first machine to now",
-      "The lessons between the milestones",
-    ],
+      "From gaming to engineering: five chapters on how Maxwell got here, and what comes next.",
+    status: "live",
+    headline: "From gaming to engineering.",
+    planned: [],
   },
   {
     id: "workspace",
