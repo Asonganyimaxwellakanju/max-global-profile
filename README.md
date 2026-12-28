@@ -2,7 +2,7 @@
 
 The digital experience platform of Max Global Tech and Engr. Maxwell Akanju.
 
-Every experience is live except AI Twin, which has a preview page until it is built.
+All seven experiences are live.
 
 Terminal commands live in `src/features/terminal/commands.ts`. They read from the same data files as the homepage, so content only has to be changed once.
 
@@ -13,6 +13,8 @@ The universe is built from the expertise and project data. `related` links skill
 The workspace desk is drawn in `src/features/workspace/desk.tsx`, and the text about computer parts and fault finding is in `objects.ts` beside it.
 
 The journey story lives in `src/data/journey.ts`. To replace a chapter drawing with a photo, put the file in `public/journey/` and set `photo` on that chapter. Update the internship step when it ends.
+
+The AI Twin is not a language model. `src/features/ai-twin/answers.ts` matches each question to facts in the data files, and says so when it has no answer. New projects are picked up automatically. To teach it a new subject, add an entry with the words that should lead to it.
 
 ## Setup
 
@@ -42,7 +44,7 @@ Open http://localhost:3000.
 | Brand name, tagline, navigation | `src/config/site.ts`             |
 | Projects                        | `src/data/projects.ts`           |
 | Expertise                       | `src/data/expertise.ts`          |
-| Experiences and planned features | `src/data/experiences.ts`       |
+| Experience names and descriptions | `src/data/experiences.ts`       |
 | WhatsApp, email, social links   | `src/data/contact.ts`            |
 | Headline, about sentence, SEO text | `src/config/site.ts`       |
 | Rest of the About section       | `src/components/sections/about.tsx` |
@@ -63,15 +65,13 @@ src/
   components/
     effects/            Particles, traced seams, scroll reveals
     layout/             Header and footer
-    sections/           Homepage sections and the experience preview page
+    sections/           Homepage sections
     ui/                 Buttons and brand mark
   config/               Site-wide settings
   data/                 Editable content
   features/             One folder per experience
   hooks/  lib/  types/  Shared code
 ```
-
-To build out an experience, put its code in `src/features/<name>/`, replace `<ExperiencePreview>` in `src/app/<name>/page.tsx`, and set its `status` to `"live"` in `src/data/experiences.ts`.
 
 ## Deploying to Vercel
 

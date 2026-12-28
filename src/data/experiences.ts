@@ -9,7 +9,6 @@ export const experiences: Experience[] = [
       "The front door. Who Maxwell is, what Max Global Tech stands for and the work behind the name.",
     status: "live",
     headline: "The person behind the machine.",
-    planned: [],
   },
   {
     id: "terminal",
@@ -19,21 +18,15 @@ export const experiences: Experience[] = [
       "Explore Max Global Tech from a command line. Type a command and the portfolio answers.",
     status: "live",
     headline: "A portfolio that answers to commands.",
-    planned: [],
   },
   {
     id: "ai-twin",
     name: "AI Twin",
     href: "/ai-twin",
     description:
-      "A digital counterpart you can question about Maxwell's work, interests and way of thinking.",
-    status: "in-development",
+      "Ask about Maxwell's skills, projects and path. It answers only from facts on this site, and says when it does not know.",
+    status: "live",
     headline: "Ask the engineer, even when the desk is empty.",
-    planned: [
-      "Conversation about projects and expertise",
-      "Answers based on information Maxwell provides",
-      "A clear signal when it does not know",
-    ],
   },
   {
     id: "universe",
@@ -43,7 +36,6 @@ export const experiences: Experience[] = [
       "Skills as planets, projects as moons. Travel between them and see how they connect.",
     status: "live",
     headline: "Every skill has its own orbit.",
-    planned: [],
   },
   {
     id: "quiz",
@@ -53,7 +45,6 @@ export const experiences: Experience[] = [
       "Test what you know about software, AI and hardware, one question at a time.",
     status: "live",
     headline: "Think you know your machine?",
-    planned: [],
   },
   {
     id: "journey",
@@ -63,7 +54,6 @@ export const experiences: Experience[] = [
       "From gaming to engineering: five chapters on how Maxwell got here, and what comes next.",
     status: "live",
     headline: "From gaming to engineering.",
-    planned: [],
   },
   {
     id: "workspace",
@@ -73,7 +63,6 @@ export const experiences: Experience[] = [
       "Step up to the bench and look around the tools, machines and half-finished ideas.",
     status: "live",
     headline: "Pull up a chair at the workbench.",
-    planned: [],
   },
 ];
 
@@ -81,14 +70,4 @@ export function getExperience(id: ExperienceId): Experience {
   const experience = experiences.find((item) => item.id === id);
   if (!experience) throw new Error(`Unknown experience: ${id}`);
   return experience;
-}
-
-/** The experiences before and after `id`, wrapping at both ends. */
-export function getNeighbours(id: ExperienceId) {
-  const index = experiences.findIndex((item) => item.id === id);
-  const count = experiences.length;
-  return {
-    previous: experiences[(index - 1 + count) % count],
-    next: experiences[(index + 1) % count],
-  };
 }

@@ -23,8 +23,6 @@ export interface Experience {
   status: "live" | "in-development";
   /** Headline on the experience's own page */
   headline: string;
-  /** What is planned. Shown under "What is planned" until the experience ships */
-  planned: string[];
 }
 
 export interface ExpertiseLayer {
